@@ -191,6 +191,36 @@ export const games: Game[] = [
       event: 'click_flipshot_appstore',
     },
   },
+  {
+    id: 'monster-den',
+    order: 6,
+    status: 'available',
+    title: { en: 'Monster Den', ja: '魔物の巣穴' },
+    tagline: {
+      en: 'Dig, breed and defend your dungeon.',
+      ja: '掘って育てるダンジョン防衛。',
+    },
+    icon: 'monster-den/icon.png',
+    appStore: {
+      url: 'https://apps.apple.com/app/id6837367446',
+      event: 'click_monsterden_appstore',
+    },
+  },
+  {
+    id: 'glass-room',
+    order: 7,
+    status: 'available',
+    title: { en: 'Life in the Glass Room', ja: 'ガラスの部屋の生命体' },
+    tagline: {
+      en: 'An idle observation log of an unknown life form.',
+      ja: '放置で育つ、未知の生命体の観察記録。',
+    },
+    icon: 'glass-room/icon.png',
+    appStore: {
+      url: 'https://apps.apple.com/app/id6833608543',
+      event: 'click_glassroom_appstore',
+    },
+  },
 ];
 
 export const sortedGames = [...games].sort((a, b) => a.order - b.order);

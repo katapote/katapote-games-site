@@ -92,6 +92,8 @@ It also renders `public/apple-touch-icon.png` and `public/favicon-32.png` from
 | `click_bou_appstore` | ぼうの一族 App Store button |
 | `click_synapse_appstore` | シナプス App Store button |
 | `click_flipshot_appstore` | フリップショット App Store button |
+| `click_monsterden_appstore` | 魔物の巣穴 App Store button |
+| `click_glassroom_appstore` | ガラスの部屋の生命体 App Store button |
 | `click_x_profile` | any X link (`location` = header / about / footer) |
 | `click_reaction_<id>` | a reaction button (`game`) |
 | `click_<game>_review` | "Write a review" link shown after a reaction |
