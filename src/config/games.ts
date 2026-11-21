@@ -201,6 +201,11 @@ export const games: Game[] = [
       ja: '掘って育てるダンジョン防衛。',
     },
     icon: 'monster-den/icon.png',
+    preview: {
+      image: 'monster-den/preview.png',
+      video: '/media/monster-den/preview.mp4',
+      fit: 'contain',
+    },
     appStore: {
       url: 'https://apps.apple.com/app/id6837367446',
       event: 'click_monsterden_appstore',
@@ -216,6 +221,11 @@ export const games: Game[] = [
       ja: '放置で育つ、未知の生命体の観察記録。',
     },
     icon: 'glass-room/icon.png',
+    preview: {
+      image: 'glass-room/preview.png',
+      video: '/media/glass-room/preview.mp4',
+      fit: 'contain',
+    },
     appStore: {
       url: 'https://apps.apple.com/app/id6833608543',
       event: 'click_glassroom_appstore',
