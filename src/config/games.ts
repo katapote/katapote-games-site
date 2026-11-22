@@ -235,4 +235,8 @@ export const games: Game[] = [
 
 export const sortedGames = [...games].sort((a, b) => a.order - b.order);
 export const featuredGame = sortedGames.find((g) => g.featured) ?? sortedGames[0]!;
-export const otherGames = sortedGames.filter((g) => g !== featuredGame);
+/** "Other games": cards with a preview clip come first, then the rest; `order` decides within each group. */
+const hasClip = (g: (typeof games)[number]) => (g.preview?.video ? 1 : 0);
+export const otherGames = sortedGames
+  .filter((g) => g !== featuredGame)
+  .sort((a, b) => hasClip(b) - hasClip(a) || a.order - b.order);

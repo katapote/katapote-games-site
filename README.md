@@ -37,6 +37,8 @@ Rules:
 - **A link set to `null` is not rendered.** E.g. Omoidase shows "Store link coming
   soon" until `appStore.url` is filled; "Watch Gameplay" appears only once
   `gameplayVideo.url` is set; YouTube/Discord appear once their `url` is set.
+- In "other games", cards with a preview clip (`preview.video`) are always listed first;
+  `order` decides the position within each group.
 - **Adding a game** = append one object to `games` in `games.ts`
   (`order` controls position, `featured: true` puts it in the hero).
 - Text fields are `{ en, ja }`; `ja` falls back to `en` when omitted.
