@@ -164,6 +164,13 @@ Open any page with `?kg_debug=1` (persists for the tab) and watch the console:
 `window.kgEvents` holds every event with `sent: true|false`. With a provider
 enabled, also check its realtime view (Plausible dashboard / GA4 DebugView).
 
+## Browser versions (for Android / PC visitors)
+
+Each game can have `web: { url, event }` in `games.ts`. With `url: null` the hero and
+cards show "ブラウザ版（Android・PC向け）準備中"; once a URL is set, a "ブラウザで遊ぶ" button
+appears next to the App Store button. On Android devices (detected from the user agent)
+the browser button is moved first and styled as the main button.
+
 ## Reactions (❤️ + stamps)
 
 Every game shows reaction buttons (❤️ いいね, やってみたい, 面白そう, 遊んだよ, 続編希望).

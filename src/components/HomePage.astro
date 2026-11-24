@@ -16,16 +16,17 @@ const { locale } = Astro.props;
 const t = useT(locale);
 const testFlight = featuredGame.testFlight?.url ? featuredGame.testFlight : null;
 const appStore = featuredGame.appStore?.url ? featuredGame.appStore : null;
+const web = featuredGame.web?.url ? featuredGame.web : null;
 ---
 
 <Base locale={locale} path="/" autoLanguage={locale === 'ja'}>
   <Hero game={featuredGame} locale={locale} />
   <Features features={featuredGame.features ?? []} locale={locale} />
   {
-    (appStore || testFlight) && (
+    (appStore || testFlight || web) && (
       <div class="container repeat-cta">
         {appStore && (
-          <a class="btn btn--primary" href={appStore.url} target="_blank" rel="noopener" data-track={appStore.event} data-track-location="features">
+          <a class="btn btn--primary btn--appstore" href={appStore.url} target="_blank" rel="noopener" data-track={appStore.event} data-track-location="features">
             {t('cta.download')}
             <span class="sr-only">{t('newTab')}</span>
           </a>
@@ -33,6 +34,12 @@ const appStore = featuredGame.appStore?.url ? featuredGame.appStore : null;
         {testFlight && (
           <a class:list={['btn', appStore ? 'btn--ghost' : 'btn--primary']} href={testFlight.url} target="_blank" rel="noopener" data-track={testFlight.event} data-track-location="features">
             {t('cta.playtest')}
+            <span class="sr-only">{t('newTab')}</span>
+          </a>
+        )}
+        {web && (
+          <a class:list={['btn', 'btn--web', appStore || testFlight ? 'btn--ghost' : 'btn--primary']} href={web.url} target="_blank" rel="noopener" data-track={web.event} data-track-location="features">
+            {t('cta.web')}
             <span class="sr-only">{t('newTab')}</span>
           </a>
         )}

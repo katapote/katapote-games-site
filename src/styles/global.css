@@ -197,3 +197,20 @@ h3 {
     animation: none !important;
   }
 }
+
+/* Android visitors can't use the App Store: lead with the browser version when there is one. */
+.is-android .btn--web {
+  order: -1;
+}
+.is-android .btn.btn--web:not(.btn--small) {
+  background: var(--c-ink);
+  color: var(--c-bg);
+  border-color: transparent;
+  box-shadow: 4px 4px 0 var(--c-accent);
+}
+.is-android .btn.btn--appstore:not(.btn--small) {
+  background: transparent;
+  color: var(--c-ink);
+  border-color: var(--c-line);
+  box-shadow: none;
+}

@@ -35,6 +35,10 @@ const ga4Id = import.meta.env.PUBLIC_GA4_ID;
 <!doctype html>
 <html lang={locale}>
   <head>
+    <script is:inline>
+      // Lets CSS put the browser-version button first for Android visitors.
+      if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add('is-android');
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{pageTitle}</title>

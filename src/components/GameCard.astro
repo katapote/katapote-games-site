@@ -14,6 +14,8 @@ const title = l(game.title, locale);
 // Prefer the App Store; fall back to TestFlight for playtest titles.
 const link = game.appStore?.url ? game.appStore : game.testFlight?.url ? game.testFlight : null;
 const linkLabel = game.appStore?.url ? t('cta.appstore') : t('cta.playtest');
+const web = game.web?.url ? game.web : null;
+const webSoon = !!game.web && !game.web.url;
 ---
 
 <li class:list={['card', { 'card--preview': game.preview }]} id={game.id} data-hover-root>
@@ -50,16 +52,27 @@ const linkLabel = game.appStore?.url ? t('cta.appstore') : t('cta.playtest');
     </h3>
     <p class="card__tagline">{l(game.tagline, locale)}</p>
     <p class="card__status">{statusLabel(game.status, locale)}</p>
-    {
-      link ? (
-        <a class="btn btn--small" href={link.url} target="_blank" rel="noopener" data-track={link.event} data-track-location="works">
-          {linkLabel}
-          <span class="sr-only">: {title} {t('newTab')}</span>
-        </a>
-      ) : (
-        <p class="card__soon">{t('cta.storeSoon')}</p>
-      )
-    }
+    <div class="card__links">
+      {
+        link ? (
+          <a class="btn btn--small btn--appstore" href={link.url} target="_blank" rel="noopener" data-track={link.event} data-track-location="works">
+            {linkLabel}
+            <span class="sr-only">: {title} {t('newTab')}</span>
+          </a>
+        ) : (
+          !web && <p class="card__soon">{t('cta.storeSoon')}</p>
+        )
+      }
+      {
+        web && (
+          <a class="btn btn--small btn--web" href={web.url} target="_blank" rel="noopener" data-track={web.event} data-track-location="works">
+            {t('cta.web')}
+            <span class="sr-only">: {title} {t('newTab')}</span>
+          </a>
+        )
+      }
+    </div>
+    {webSoon && <p class="card__soon card__websoon">{t('cta.webSoon')}</p>}
   </div>
   <Reactions game={game} locale={locale} compact />
 </li>
@@ -105,6 +118,15 @@ const linkLabel = game.appStore?.url ? t('cta.appstore') : t('cta.playtest');
     margin: 0.4rem 0 0.8rem;
     font-size: 0.8rem;
     color: var(--c-muted);
+  }
+  .card__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .card__websoon {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
   }
   .card__soon {
     margin: 0;

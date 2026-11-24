@@ -39,6 +39,8 @@ export interface Game {
   icon?: string;
   appStore?: StoreLink;
   testFlight?: StoreLink;
+  /** Browser-playable version (for Android / PC visitors). `url: null` shows "Browser version coming soon". */
+  web?: StoreLink;
   // ---- featured-only fields ----
   catchcopy?: Localized;
   description?: Localized;

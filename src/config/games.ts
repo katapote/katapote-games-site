@@ -40,6 +40,8 @@ export const games: Game[] = [
       url: 'https://apps.apple.com/app/id6823218981',
       event: 'click_doodle_appstore',
     },
+    // Browser version (Android / PC). Set the URL when it's ready; null shows "coming soon".
+    web: { url: null, event: 'click_doodle_web' },
     testFlight: {
       url: 'https://testflight.apple.com/join/TnMhNcF6',
       event: 'click_doodle_testflight',
@@ -156,6 +158,8 @@ export const games: Game[] = [
       url: 'https://apps.apple.com/app/id6818558498',
       event: 'click_bou_appstore',
     },
+    // Browser version (Android / PC). Set the URL when it's ready; null shows "coming soon".
+    web: { url: null, event: 'click_bou_web' },
   },
   {
     id: 'synapse',
@@ -175,6 +179,8 @@ export const games: Game[] = [
       url: 'https://apps.apple.com/app/id6791659740',
       event: 'click_synapse_appstore',
     },
+    // Browser version (Android / PC). Set the URL when it's ready; null shows "coming soon".
+    web: { url: null, event: 'click_synapse_web' },
   },
   {
     id: 'flip-shot',
@@ -190,6 +196,8 @@ export const games: Game[] = [
       url: 'https://apps.apple.com/app/id6809098164',
       event: 'click_flipshot_appstore',
     },
+    // Browser version (Android / PC). Set the URL when it's ready; null shows "coming soon".
+    web: { url: null, event: 'click_flipshot_web' },
   },
   {
     id: 'monster-den',
@@ -210,6 +218,8 @@ export const games: Game[] = [
       url: 'https://apps.apple.com/app/id6837367446',
       event: 'click_monsterden_appstore',
     },
+    // Browser version (Android / PC). Set the URL when it's ready; null shows "coming soon".
+    web: { url: null, event: 'click_monsterden_web' },
   },
   {
     id: 'glass-room',
@@ -230,6 +240,8 @@ export const games: Game[] = [
       url: 'https://apps.apple.com/app/id6833608543',
       event: 'click_glassroom_appstore',
     },
+    // Browser version (Android / PC). Set the URL when it's ready; null shows "coming soon".
+    web: { url: null, event: 'click_glassroom_web' },
   },
 ];
 
