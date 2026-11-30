@@ -17,6 +17,7 @@ const t = useT(locale);
 const testFlight = featuredGame.testFlight?.url ? featuredGame.testFlight : null;
 const appStore = featuredGame.appStore?.url ? featuredGame.appStore : null;
 const web = featuredGame.web?.url ? featuredGame.web : null;
+const betaFirst = !!(featuredGame.betaTest && testFlight);
 ---
 
 <Base locale={locale} path="/" autoLanguage={locale === 'ja'}>
@@ -25,13 +26,19 @@ const web = featuredGame.web?.url ? featuredGame.web : null;
   {
     (appStore || testFlight || web) && (
       <div class="container repeat-cta">
+        {betaFirst && testFlight && (
+          <a class="btn btn--primary" href={testFlight.url} target="_blank" rel="noopener" data-track={testFlight.event} data-track-location="features">
+            {t('cta.beta')}
+            <span class="sr-only">{t('newTab')}</span>
+          </a>
+        )}
         {appStore && (
-          <a class="btn btn--primary btn--appstore" href={appStore.url} target="_blank" rel="noopener" data-track={appStore.event} data-track-location="features">
+          <a class:list={['btn', 'btn--appstore', betaFirst ? 'btn--ghost' : 'btn--primary']} href={appStore.url} target="_blank" rel="noopener" data-track={appStore.event} data-track-location="features">
             {t('cta.download')}
             <span class="sr-only">{t('newTab')}</span>
           </a>
         )}
-        {testFlight && (
+        {!betaFirst && testFlight && (
           <a class:list={['btn', appStore ? 'btn--ghost' : 'btn--primary']} href={testFlight.url} target="_blank" rel="noopener" data-track={testFlight.event} data-track-location="features">
             {t('cta.playtest')}
             <span class="sr-only">{t('newTab')}</span>

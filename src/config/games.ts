@@ -11,7 +11,8 @@ import type { Game } from './types';
 export const games: Game[] = [
   {
     id: 'doodle-nightmare',
-    order: 2,
+    featured: true,
+    order: 1,
     status: 'available',
     title: { en: 'Doodle Nightmare', ja: 'らくがきナイトメア' },
     tagline: {
@@ -103,8 +104,7 @@ export const games: Game[] = [
   },
   {
     id: 'bou-no-ichizoku',
-    featured: true,
-    order: 1,
+    order: 2,
     status: 'available',
     title: { en: 'Bou no Ichizoku', ja: 'ぼうの一族' },
     tagline: {

@@ -28,14 +28,17 @@ const kv = [game.keyVisual]
   .find(existsSync);
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const title = game.title.en;
-const line = game.catchcopy?.en ?? game.tagline?.en ?? '';
+// The site defaults to Japanese, so the share card is Japanese (English as fallback).
+const title = game.title.ja ?? game.title.en;
+const line = game.catchcopy?.ja ?? game.catchcopy?.en ?? game.tagline?.ja ?? game.tagline?.en ?? '';
 const brand = `${site.brand.wordmark}${site.brand.wordmarkThin}`.toUpperCase();
-const cta = game.appStore?.url
-  ? 'Download on the App Store'
-  : game.testFlight?.url
-    ? 'Join the Playtest on TestFlight'
-    : '';
+const cta = game.betaTest && game.testFlight?.url
+  ? `${game.betaTest.ja ?? game.betaTest.en}｜TestFlightで参加受付中`
+  : game.appStore?.url
+    ? 'App Storeで配信中'
+    : game.testFlight?.url
+      ? 'TestFlightでプレイテスト参加受付中'
+      : '';
 
 const textLayer = (withArt) => Buffer.from(`
 <svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
@@ -43,9 +46,9 @@ const textLayer = (withArt) => Buffer.from(`
     ? `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0.35" stop-color="#110e17" stop-opacity="0"/><stop offset="1" stop-color="#110e17" stop-opacity="0.92"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#g)"/>`
     : `<rect width="${W}" height="${H}" fill="#110e17"/>
        <path d="M70 520 C 300 470, 520 560, 760 505 S 1060 470, 1130 515" fill="none" stroke="#8e6bd8" stroke-width="6" stroke-linecap="round"/>`}
-  <text x="70" y="${withArt ? 470 : 300}" font-family="Permanent Marker, DejaVu Sans, sans-serif" font-weight="700" font-size="${withArt ? 76 : 96}" fill="#efeadf">${esc(title)}</text>
-  <text x="72" y="${withArt ? 530 : 380}" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="34" fill="#efeadf">${esc(line)}</text>
-  <text x="72" y="${withArt ? 582 : 440}" font-family="DejaVu Sans, sans-serif" font-size="26" fill="#c4b0f2">${esc(cta)}</text>
+  <text x="70" y="${withArt ? 470 : 300}" font-family="Permanent Marker, IPAPGothic, DejaVu Sans, sans-serif" font-weight="700" font-size="${withArt ? 76 : 96}" fill="#efeadf">${esc(title)}</text>
+  <text x="72" y="${withArt ? 530 : 380}" font-family="IPAPGothic, DejaVu Sans, sans-serif" font-weight="700" font-size="34" fill="#efeadf">${esc(line)}</text>
+  <text x="72" y="${withArt ? 582 : 440}" font-family="IPAPGothic, DejaVu Sans, sans-serif" font-size="28" fill="#c4b0f2">${esc(cta)}</text>
   ${withArt ? '' : `<text x="72" y="110" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="24" letter-spacing="6" fill="#b3abbd">${esc(brand)}</text>`}
 </svg>`);
 

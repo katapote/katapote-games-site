@@ -25,12 +25,12 @@ export const site = {
     ja: 'このページは悪夢の中に消えてしまいました。',
   } satisfies Localized,
   defaultTitle: {
-    en: 'Katapote Games — Bou no Ichizoku & indie games',
-    ja: 'Katapote Games — ぼうの一族 と個人開発ゲーム',
+    en: 'Katapote Games — Doodle Nightmare & indie games',
+    ja: 'Katapote Games — らくがきナイトメア と個人開発ゲーム',
   } satisfies Localized,
   description: {
-    en: 'Indie games and apps by solo developer Katapote. Bou no Ichizoku is a stick-figure idle RPG where how you play decides which of 11 forms your hero becomes.',
-    ja: '個人開発者かたぽてのゲームとアプリ。「ぼうの一族」は、遊び方で11の姿に進化する棒人間の放置育成RPG。転生と分身で一族をつなぐ。',
+    en: 'Indie games and apps by solo developer Katapote. Doodle Nightmare is a hand-drawn nightmare FPS where the weapons you draw shape how you fight — beta test of online 4v4 now open.',
+    ja: '個人開発者かたぽてのゲームとアプリ。「らくがきナイトメア」は、自分で描いた武器で戦う手描きの悪夢FPS。4対4オンライン対戦のベータテスト参加者を募集中。',
   } satisfies Localized,
   /** Path under /public. Regenerate from game art with `npm run og`. */
   ogImage: '/og/og-default.png',
