@@ -46,6 +46,11 @@ export const games: Game[] = [
       url: 'https://testflight.apple.com/join/TnMhNcF6',
       event: 'click_doodle_testflight',
     },
+    // 2026-11-30〜 TestFlight beta of 1.8 (online 4v4). Remove when the test ends.
+    betaTest: {
+      en: 'Beta test open: online 4v4',
+      ja: 'ベータテスト開催中：4対4オンライン対戦',
+    },
     // Set to a YouTube (or other) URL to show the "Watch Gameplay" button.
     gameplayVideo: { url: null, event: 'click_doodle_gameplay' },
     features: [

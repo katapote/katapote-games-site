@@ -41,6 +41,9 @@ export interface Game {
   testFlight?: StoreLink;
   /** Browser-playable version (for Android / PC visitors). `url: null` shows "Browser version coming soon". */
   web?: StoreLink;
+  /** Set while a TestFlight beta test is running for a title that is already on the App Store:
+   *  the card shows this badge and a beta button next to the App Store button. Remove when the test ends. */
+  betaTest?: Localized;
   // ---- featured-only fields ----
   catchcopy?: Localized;
   description?: Localized;

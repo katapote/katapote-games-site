@@ -16,6 +16,8 @@ const link = game.appStore?.url ? game.appStore : game.testFlight?.url ? game.te
 const linkLabel = game.appStore?.url ? t('cta.appstore') : t('cta.playtest');
 const web = game.web?.url ? game.web : null;
 const webSoon = !!game.web && !game.web.url;
+// A running beta on a released title: badge + a second button to TestFlight.
+const beta = game.betaTest && game.appStore?.url && game.testFlight?.url ? game.testFlight : null;
 ---
 
 <li class:list={['card', { 'card--preview': game.preview }]} id={game.id} data-hover-root>
@@ -51,6 +53,7 @@ const webSoon = !!game.web && !game.web.url;
       {locale === 'en' && game.title.ja && <span class="card__alt" lang="ja">{game.title.ja}</span>}
     </h3>
     <p class="card__tagline">{l(game.tagline, locale)}</p>
+    {beta && game.betaTest && <p class="card__beta"><span class="dot" aria-hidden="true"></span>{l(game.betaTest, locale)}</p>}
     <p class="card__status">{statusLabel(game.status, locale)}</p>
     <div class="card__links">
       {
@@ -61,6 +64,14 @@ const webSoon = !!game.web && !game.web.url;
           </a>
         ) : (
           !web && <p class="card__soon">{t('cta.storeSoon')}</p>
+        )
+      }
+      {
+        beta && (
+          <a class="btn btn--small btn--ghost" href={beta.url} target="_blank" rel="noopener" data-track={beta.event} data-track-location="works">
+            {t('cta.beta')}
+            <span class="sr-only">: {title} {t('newTab')}</span>
+          </a>
         )
       }
       {
@@ -123,6 +134,24 @@ const webSoon = !!game.web && !game.web.url;
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
+  }
+  .card__beta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0.45rem 0 0;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--c-accent-ink);
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+  }
+  .card__beta .dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: currentColor;
   }
   .card__websoon {
     margin-top: 0.5rem;
